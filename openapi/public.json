@@ -1,0 +1,1660 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.Facet": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "url_value": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.Facets": {
+      "properties": {
+        "card_types": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        },
+        "energy_types": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        },
+        "product_lines": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        },
+        "product_types": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        },
+        "rarities": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.FilterValue": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.FiltersResponse": {
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.FilterValue"
+          },
+          "type": "array"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.FilterValue"
+          },
+          "type": "array"
+        },
+        "listing_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "product_line": {
+          "type": "string"
+        },
+        "product_line_id": {
+          "type": "integer"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.FilterValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.Listing": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "direct_seller": {
+          "type": "boolean"
+        },
+        "gold_seller": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "integer"
+        },
+        "listing_type": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "printing": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "seller_city": {
+          "type": "string"
+        },
+        "seller_country": {
+          "type": "string"
+        },
+        "seller_name": {
+          "type": "string"
+        },
+        "seller_rating": {
+          "type": "number"
+        },
+        "seller_sales": {
+          "type": "string"
+        },
+        "seller_state": {
+          "type": "string"
+        },
+        "shipping_price": {
+          "type": "number"
+        },
+        "verified_seller": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.ListingFacets": {
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        },
+        "printings": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Facet"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.ListingsResponse": {
+      "properties": {
+        "facets": {
+          "$ref": "#/definitions/tcgplayer.ListingFacets"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Listing"
+          },
+          "type": "array"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.PriceBucket": {
+      "properties": {
+        "high_sale_price": {
+          "type": "number"
+        },
+        "high_sale_price_with_shipping": {
+          "type": "number"
+        },
+        "low_sale_price": {
+          "type": "number"
+        },
+        "low_sale_price_with_shipping": {
+          "type": "number"
+        },
+        "market_price": {
+          "type": "number"
+        },
+        "quantity_sold": {
+          "type": "integer"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "transaction_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.PriceGuideResponse": {
+      "properties": {
+        "game": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.PriceGuideRow"
+          },
+          "type": "array"
+        },
+        "set_abbreviation": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.PriceGuideRow": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "low_price": {
+          "type": "number"
+        },
+        "market_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "printing": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "sales": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.PriceHistoryResponse": {
+      "properties": {
+        "product_id": {
+          "type": "integer"
+        },
+        "range": {
+          "type": "string"
+        },
+        "skus": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.SKUHistory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.PricePoint": {
+      "properties": {
+        "buylist_market_price": {
+          "type": "number"
+        },
+        "listed_median_price": {
+          "type": "number"
+        },
+        "market_price": {
+          "type": "number"
+        },
+        "printing": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.Product": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "description": {
+          "type": "string"
+        },
+        "foil_only": {
+          "type": "boolean"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "lowest_price": {
+          "type": "number"
+        },
+        "lowest_price_with_shipping": {
+          "type": "number"
+        },
+        "market_price": {
+          "type": "number"
+        },
+        "median_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "normal_only": {
+          "type": "boolean"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_points": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.PricePoint"
+          },
+          "type": "array"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "product_line": {
+          "type": "string"
+        },
+        "product_line_url_name": {
+          "type": "string"
+        },
+        "product_type": {
+          "type": "string"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "sealed": {
+          "type": "boolean"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "skus": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.SKU"
+          },
+          "type": "array"
+        },
+        "total_listings": {
+          "type": "integer"
+        },
+        "total_sellers": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.ProductLine": {
+      "properties": {
+        "direct": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.ProductLinesResponse": {
+      "properties": {
+        "product_lines": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.ProductLine"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.ProductResponse": {
+      "properties": {
+        "product": {
+          "$ref": "#/definitions/tcgplayer.Product"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.ProductSummary": {
+      "properties": {
+        "card_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "foil_only": {
+          "type": "boolean"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "lowest_price": {
+          "type": "number"
+        },
+        "lowest_price_with_shipping": {
+          "type": "number"
+        },
+        "market_price": {
+          "type": "number"
+        },
+        "median_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "product_line": {
+          "type": "string"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "sealed": {
+          "type": "boolean"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "total_listings": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.SKU": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "integer"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.SKUHistory": {
+      "properties": {
+        "average_daily_quantity_sold": {
+          "type": "number"
+        },
+        "average_daily_transaction_count": {
+          "type": "number"
+        },
+        "buckets": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.PriceBucket"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "integer"
+        },
+        "total_quantity_sold": {
+          "type": "integer"
+        },
+        "total_transaction_count": {
+          "type": "integer"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.Sale": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "listing_type": {
+          "type": "string"
+        },
+        "order_date": {
+          "type": "string"
+        },
+        "purchase_price": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "shipping_price": {
+          "type": "number"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.SalesResponse": {
+      "properties": {
+        "product_id": {
+          "type": "integer"
+        },
+        "sales": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Sale"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.SearchResponse": {
+      "properties": {
+        "facets": {
+          "$ref": "#/definitions/tcgplayer.Facets"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.ProductSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.Set": {
+      "properties": {
+        "abbreviation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "supplemental": {
+          "type": "boolean"
+        },
+        "url_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.SetsResponse": {
+      "properties": {
+        "product_line": {
+          "type": "string"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/tcgplayer.Set"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.filtersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.FiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.listingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.ListingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.priceGuideResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.PriceGuideResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.priceHistoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.PriceHistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.productLinesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.ProductLinesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.salesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.SalesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tcgplayer.setsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/tcgplayer.SetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/tcgplayer/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the values the tcgplayer-sales filters accept for one TCGplayer product line: the printings (variants such as Normal, Foil, Holofoil or 1st Edition), the six conditions, the languages and the listing types, each with TCGplayer's id. Printings belong to one product line (Pokemon has Reverse Holofoil, Magic has Foil), while languages are shared. Give product_line (a url_name from tcgplayer-product-lines) or id (a TCGplayer product id, which uses that product's line). An unknown product line returns invalid parameters and an unknown product returns not found.",
+        "operationId": "tcgplayer-filters",
+        "parameters": [
+          {
+            "description": "Product line url_name from tcgplayer-product-lines; give this or id",
+            "in": "query",
+            "name": "product_line",
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "TCGplayer product id from tcgplayer-search; give this or product_line",
+            "in": "query",
+            "name": "id",
+            "type": "integer",
+            "x-example": 684332
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.filtersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the printing, condition and language filters of a TCGplayer product line",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/listings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the current seller listings for a TCGplayer product: seller storefront name, rating and sales volume, condition, printing, language, quantity, price, shipping price and seller location. Filter by condition, printing and language, and sort by price or price with shipping.",
+        "operationId": "tcgplayer-listings",
+        "parameters": [
+          {
+            "description": "TCGplayer product id from tcgplayer-search",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 243172
+          },
+          {
+            "description": "Condition filter",
+            "enum": [
+              "near-mint",
+              "lightly-played",
+              "moderately-played",
+              "heavily-played",
+              "damaged"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "near-mint"
+          },
+          {
+            "description": "Exact printing label such as Normal or Foil; see facets.printings",
+            "in": "query",
+            "name": "printing",
+            "type": "string",
+            "x-example": "Foil"
+          },
+          {
+            "description": "Exact language label such as English; see facets.languages",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "English"
+          },
+          {
+            "description": "Sort field; omit for TCGplayer's own order",
+            "enum": [
+              "price",
+              "price-with-shipping"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "price"
+          },
+          {
+            "description": "Sort direction, needs sort; default asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string",
+            "x-example": "asc"
+          },
+          {
+            "description": "Page size, 1 to 50; defaults to 24",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 5
+          },
+          {
+            "description": "Listings to skip; offset plus limit must be 9999 or less",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.listingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the sellers offering a TCGplayer product",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/price-guide": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns TCGplayer's price guide for one set, one row per card, condition and printing: card id, name, collector number, rarity, condition, printing, language, low price, market price and units sold. Page through a whole set (up to 500 rows per call) instead of fetching each card; the set_id comes from tcgplayer-sets.",
+        "operationId": "tcgplayer-price-guide",
+        "parameters": [
+          {
+            "description": "Numeric set id from tcgplayer-sets (the id field)",
+            "in": "query",
+            "name": "set_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 604
+          },
+          {
+            "description": "Page size, 1 to 500; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "Rows to skip; use the previous response's next_offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.priceGuideResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get TCGplayer's price guide for a whole set",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/price-history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a TCGplayer product's price history over a month, quarter, half year or year, per condition, printing and language: market price, quantity sold, transaction count and low/high sale price for each period, plus the average daily sales volume.",
+        "operationId": "tcgplayer-price-history",
+        "parameters": [
+          {
+            "description": "TCGplayer product id from tcgplayer-search",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 42382
+          },
+          {
+            "description": "History window; defaults to quarter",
+            "enum": [
+              "month",
+              "quarter",
+              "semi-annual",
+              "annual"
+            ],
+            "in": "query",
+            "name": "range",
+            "type": "string",
+            "x-example": "quarter"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.priceHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a TCGplayer product's price history",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/product": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one TCGplayer product in full: name, product line, set, rarity, card number, card text, attributes, the market, lowest and median prices, listing and seller counts, every purchasable condition/variant/language SKU, and TCGplayer's market and buylist price per printing.",
+        "operationId": "tcgplayer-product",
+        "parameters": [
+          {
+            "description": "TCGplayer product id (the number in tcgplayer.com/product/<id>), from tcgplayer-search",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 243172
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a TCGplayer product's detail and price points",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/product-lines": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists TCGplayer's product lines (games and product families such as Pokemon, Magic: The Gathering, Yu-Gi-Oh!, One Piece and Lorcana): id, name and the url_name that tcgplayer-search and tcgplayer-sets take as product_line.",
+        "operationId": "tcgplayer-product-lines",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.productLinesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List TCGplayer product lines",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/sales": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the five most recent completed sales of a TCGplayer product: condition, printing, language, quantity, sale price, shipping price and order time. Optionally restrict to one condition (near-mint, lightly-played, moderately-played, heavily-played, damaged or unopened), one printing (variant such as Normal, Foil or Reverse Holofoil), one language (such as English or Japanese) and whether the listing had photos. The printing and language values a product accepts come from tcgplayer-filters; an unlisted value returns invalid parameters. A variant or language filter makes one extra call to read the product line's filter values.",
+        "operationId": "tcgplayer-sales",
+        "parameters": [
+          {
+            "description": "TCGplayer product id from tcgplayer-search",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 42382
+          },
+          {
+            "description": "Condition filter",
+            "enum": [
+              "near-mint",
+              "lightly-played",
+              "moderately-played",
+              "heavily-played",
+              "damaged",
+              "unopened"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "near-mint"
+          },
+          {
+            "description": "Printing label of the product's product line, such as Normal, Foil, Holofoil or Reverse Holofoil; see tcgplayer-filters",
+            "in": "query",
+            "name": "variant",
+            "type": "string",
+            "x-example": "Reverse Holofoil"
+          },
+          {
+            "description": "Language label: English, Chinese (S), Chinese (T), French, German, Italian, Japanese, Korean, Portuguese, Russian or Spanish, limited to the languages of the product's line; see tcgplayer-filters",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "Japanese"
+          },
+          {
+            "description": "Listing type filter; default all",
+            "enum": [
+              "all",
+              "with-photos",
+              "without-photos"
+            ],
+            "in": "query",
+            "name": "listing_type",
+            "type": "string",
+            "x-example": "all"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.salesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a TCGplayer product's most recent sales",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches TCGplayer's catalog of trading-card and collectible products (Pokemon, Magic, Yu-Gi-Oh!, One Piece, Lorcana and about 70 other product lines) and returns one page of matches: product id, name, set, rarity, card number, market, lowest and median prices, listing count, links and filter facets. Filter by product line, set, product type, rarity, card type and price range, and sort by price, listings, sales or name.",
+        "operationId": "tcgplayer-search",
+        "parameters": [
+          {
+            "description": "Search text, up to 100 characters; optional when product_line is set",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Product line url_name from tcgplayer-product-lines, for example pokemon, magic, yugioh",
+            "in": "query",
+            "name": "product_line",
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Set url_name from tcgplayer-sets; needs product_line",
+            "in": "query",
+            "name": "set",
+            "type": "string",
+            "x-example": "base-set"
+          },
+          {
+            "description": "Exact product type label such as Cards or Booster Box; see facets.product_types",
+            "in": "query",
+            "name": "product_type",
+            "type": "string",
+            "x-example": "Cards"
+          },
+          {
+            "description": "Exact rarity label such as Holo Rare; see facets.rarities",
+            "in": "query",
+            "name": "rarity",
+            "type": "string",
+            "x-example": "Holo Rare"
+          },
+          {
+            "description": "Exact card type label such as Pokemon; see facets.card_types",
+            "in": "query",
+            "name": "card_type",
+            "type": "string",
+            "x-example": "Pokemon"
+          },
+          {
+            "description": "Minimum market price in US dollars",
+            "in": "query",
+            "name": "min_price",
+            "type": "number",
+            "x-example": 10
+          },
+          {
+            "description": "Maximum market price in US dollars",
+            "in": "query",
+            "name": "max_price",
+            "type": "number",
+            "x-example": 500
+          },
+          {
+            "description": "Sort field; omit for relevance",
+            "enum": [
+              "market-price",
+              "lowest-price",
+              "lowest-price-with-shipping",
+              "median-price",
+              "listings",
+              "sales",
+              "product-name"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "market-price"
+          },
+          {
+            "description": "Sort direction, needs sort; default desc (asc for product-name)",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string",
+            "x-example": "desc"
+          },
+          {
+            "description": "Page size, 1 to 50; defaults to 24",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 5
+          },
+          {
+            "description": "Results to skip; offset plus limit must be 9999 or less",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search TCGplayer trading-card products",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    },
+    "/tcgplayer/sets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the active sets (expansions) of one TCGplayer product line, newest first: name, the url_name that tcgplayer-search takes as set, abbreviation and release date.",
+        "operationId": "tcgplayer-sets",
+        "parameters": [
+          {
+            "description": "Product line url_name from tcgplayer-product-lines",
+            "in": "query",
+            "name": "product_line",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/tcgplayer.setsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the sets of a TCGplayer product line",
+        "tags": [
+          "tcgplayer"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "tcgplayer"
+    }
+  ]
+}

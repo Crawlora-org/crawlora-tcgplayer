@@ -1,0 +1,702 @@
+{
+  "platform": "tcgplayer",
+  "operationCount": 9,
+  "operationIds": [
+    "tcgplayer-filters",
+    "tcgplayer-listings",
+    "tcgplayer-price-guide",
+    "tcgplayer-price-history",
+    "tcgplayer-product",
+    "tcgplayer-product-lines",
+    "tcgplayer-sales",
+    "tcgplayer-search",
+    "tcgplayer-sets"
+  ],
+  "methods": {
+    "filters": "tcgplayer-filters",
+    "listings": "tcgplayer-listings",
+    "price_guide": "tcgplayer-price-guide",
+    "price_history": "tcgplayer-price-history",
+    "product": "tcgplayer-product",
+    "product_lines": "tcgplayer-product-lines",
+    "sales": "tcgplayer-sales",
+    "search": "tcgplayer-search",
+    "sets": "tcgplayer-sets"
+  },
+  "operations": {
+    "tcgplayer-filters": {
+      "id": "tcgplayer-filters",
+      "method": "GET",
+      "path": "/tcgplayer/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_line",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product line url_name from tcgplayer-product-lines; give this or id",
+          "in": "query",
+          "name": "product_line",
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "TCGplayer product id from tcgplayer-search; give this or product_line",
+          "in": "query",
+          "name": "id",
+          "type": "integer",
+          "x-example": 684332
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-listings": {
+      "id": "tcgplayer-listings",
+      "method": "GET",
+      "path": "/tcgplayer/listings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "near-mint",
+            "lightly-played",
+            "moderately-played",
+            "heavily-played",
+            "damaged"
+          ]
+        },
+        {
+          "name": "printing",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "price",
+            "price-with-shipping"
+          ]
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "TCGplayer product id from tcgplayer-search",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 243172
+        },
+        {
+          "description": "Condition filter",
+          "enum": [
+            "near-mint",
+            "lightly-played",
+            "moderately-played",
+            "heavily-played",
+            "damaged"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "near-mint"
+        },
+        {
+          "description": "Exact printing label such as Normal or Foil; see facets.printings",
+          "in": "query",
+          "name": "printing",
+          "type": "string",
+          "x-example": "Foil"
+        },
+        {
+          "description": "Exact language label such as English; see facets.languages",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "English"
+        },
+        {
+          "description": "Sort field; omit for TCGplayer's own order",
+          "enum": [
+            "price",
+            "price-with-shipping"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "price"
+        },
+        {
+          "description": "Sort direction, needs sort; default asc",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string",
+          "x-example": "asc"
+        },
+        {
+          "description": "Page size, 1 to 50; defaults to 24",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 5
+        },
+        {
+          "description": "Listings to skip; offset plus limit must be 9999 or less",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-price-guide": {
+      "id": "tcgplayer-price-guide",
+      "method": "GET",
+      "path": "/tcgplayer/price-guide",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric set id from tcgplayer-sets (the id field)",
+          "in": "query",
+          "name": "set_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 604
+        },
+        {
+          "description": "Page size, 1 to 500; defaults to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        },
+        {
+          "description": "Rows to skip; use the previous response's next_offset",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-price-history": {
+      "id": "tcgplayer-price-history",
+      "method": "GET",
+      "path": "/tcgplayer/price-history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "range",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "month",
+            "quarter",
+            "semi-annual",
+            "annual"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "TCGplayer product id from tcgplayer-search",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 42382
+        },
+        {
+          "description": "History window; defaults to quarter",
+          "enum": [
+            "month",
+            "quarter",
+            "semi-annual",
+            "annual"
+          ],
+          "in": "query",
+          "name": "range",
+          "type": "string",
+          "x-example": "quarter"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-product": {
+      "id": "tcgplayer-product",
+      "method": "GET",
+      "path": "/tcgplayer/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "TCGplayer product id (the number in tcgplayer.com/product/<id>), from tcgplayer-search",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 243172
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-product-lines": {
+      "id": "tcgplayer-product-lines",
+      "method": "GET",
+      "path": "/tcgplayer/product-lines",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-sales": {
+      "id": "tcgplayer-sales",
+      "method": "GET",
+      "path": "/tcgplayer/sales",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "near-mint",
+            "lightly-played",
+            "moderately-played",
+            "heavily-played",
+            "damaged",
+            "unopened"
+          ]
+        },
+        {
+          "name": "variant",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "listing_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "with-photos",
+            "without-photos"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "TCGplayer product id from tcgplayer-search",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 42382
+        },
+        {
+          "description": "Condition filter",
+          "enum": [
+            "near-mint",
+            "lightly-played",
+            "moderately-played",
+            "heavily-played",
+            "damaged",
+            "unopened"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "near-mint"
+        },
+        {
+          "description": "Printing label of the product's product line, such as Normal, Foil, Holofoil or Reverse Holofoil; see tcgplayer-filters",
+          "in": "query",
+          "name": "variant",
+          "type": "string",
+          "x-example": "Reverse Holofoil"
+        },
+        {
+          "description": "Language label: English, Chinese (S), Chinese (T), French, German, Italian, Japanese, Korean, Portuguese, Russian or Spanish, limited to the languages of the product's line; see tcgplayer-filters",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "Japanese"
+        },
+        {
+          "description": "Listing type filter; default all",
+          "enum": [
+            "all",
+            "with-photos",
+            "without-photos"
+          ],
+          "in": "query",
+          "name": "listing_type",
+          "type": "string",
+          "x-example": "all"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-search": {
+      "id": "tcgplayer-search",
+      "method": "GET",
+      "path": "/tcgplayer/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "product_line",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "product_type",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "rarity",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "card_type",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "market-price",
+            "lowest-price",
+            "lowest-price-with-shipping",
+            "median-price",
+            "listings",
+            "sales",
+            "product-name"
+          ]
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text, up to 100 characters; optional when product_line is set",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Product line url_name from tcgplayer-product-lines, for example pokemon, magic, yugioh",
+          "in": "query",
+          "name": "product_line",
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Set url_name from tcgplayer-sets; needs product_line",
+          "in": "query",
+          "name": "set",
+          "type": "string",
+          "x-example": "base-set"
+        },
+        {
+          "description": "Exact product type label such as Cards or Booster Box; see facets.product_types",
+          "in": "query",
+          "name": "product_type",
+          "type": "string",
+          "x-example": "Cards"
+        },
+        {
+          "description": "Exact rarity label such as Holo Rare; see facets.rarities",
+          "in": "query",
+          "name": "rarity",
+          "type": "string",
+          "x-example": "Holo Rare"
+        },
+        {
+          "description": "Exact card type label such as Pokemon; see facets.card_types",
+          "in": "query",
+          "name": "card_type",
+          "type": "string",
+          "x-example": "Pokemon"
+        },
+        {
+          "description": "Minimum market price in US dollars",
+          "in": "query",
+          "name": "min_price",
+          "type": "number",
+          "x-example": 10
+        },
+        {
+          "description": "Maximum market price in US dollars",
+          "in": "query",
+          "name": "max_price",
+          "type": "number",
+          "x-example": 500
+        },
+        {
+          "description": "Sort field; omit for relevance",
+          "enum": [
+            "market-price",
+            "lowest-price",
+            "lowest-price-with-shipping",
+            "median-price",
+            "listings",
+            "sales",
+            "product-name"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "market-price"
+        },
+        {
+          "description": "Sort direction, needs sort; default desc (asc for product-name)",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string",
+          "x-example": "desc"
+        },
+        {
+          "description": "Page size, 1 to 50; defaults to 24",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 5
+        },
+        {
+          "description": "Results to skip; offset plus limit must be 9999 or less",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "tcgplayer-sets": {
+      "id": "tcgplayer-sets",
+      "method": "GET",
+      "path": "/tcgplayer/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_line",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product line url_name from tcgplayer-product-lines",
+          "in": "query",
+          "name": "product_line",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
